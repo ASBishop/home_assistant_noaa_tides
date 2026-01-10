@@ -1,0 +1,69 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add NOAA Station",
+        "description": "Set up a NOAA Tides and Currents or NDBC Buoy station. Find station IDs at [NOAA Tides and Currents]({tides_url}) for tide/temperature stations or [NDBC]({buoy_url}) for offshore buoys.",
+        "data": {
+          "station_id": "Station ID",
+          "station_type": "Station Type",
+          "name": "Display Name",
+          "time_zone": "Time Zone",
+          "unit_system": "Unit System",
+          "scan_interval": "Update Interval"
+        },
+        "data_description": {
+          "station_id": "The NOAA or NDBC station identifier (e.g., 8512354 for tides, 44017 for buoys)",
+          "station_type": "Select the type of data you want to monitor from this station",
+          "name": "A friendly name for this station (optional)",
+          "time_zone": "How times should be displayed in the sensor attributes",
+          "unit_system": "Choose between Imperial (feet, Fahrenheit) or Metric (meters, Celsius) units",
+          "scan_interval": "How often to fetch new data from NOAA (in seconds)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to NOAA. Please check your network connection.",
+      "invalid_station": "Invalid station ID. Please verify the station exists at tidesandcurrents.noaa.gov",
+      "invalid_buoy_station": "Invalid buoy station ID. Please verify the station exists at ndbc.noaa.gov",
+      "unknown": "An unexpected error occurred. Please try again."
+    },
+    "abort": {
+      "already_configured": "This station is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Station Options",
+        "description": "Adjust settings for this NOAA station.",
+        "data": {
+          "time_zone": "Time Zone",
+          "unit_system": "Unit System",
+          "scan_interval": "Update Interval"
+        },
+        "data_description": {
+          "time_zone": "How times should be displayed in the sensor attributes",
+          "unit_system": "Choose between Imperial (feet, Fahrenheit) or Metric (meters, Celsius) units",
+          "scan_interval": "How often to fetch new data from NOAA (in seconds)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "next_tide": {
+        "name": "Next Tide"
+      },
+      "tide_factor": {
+        "name": "Tide Level"
+      },
+      "water_temperature": {
+        "name": "Water Temperature"
+      },
+      "buoy_temperature": {
+        "name": "Water Temperature"
+      }
+    }
+  }
+}
