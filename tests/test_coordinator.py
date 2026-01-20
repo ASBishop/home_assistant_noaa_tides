@@ -129,8 +129,8 @@ async def test_process_tide_data() -> None:
     tide_index = pd.DatetimeIndex([past_time, future_time])
     tide_df = pd.DataFrame(
         {
-            "predicted_wl": [1.5, 4.2],
-            "hi_lo": ["L", "H"],
+            "v": [1.5, 4.2],
+            "type": ["L", "H"],
         },
         index=tide_index,
     )

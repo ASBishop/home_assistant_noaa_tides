@@ -157,15 +157,15 @@ class NOAATidesCoordinator(
                     most_recent.strftime("%-I:%M %p") if most_recent else None
                 )
 
-                if row.hi_lo == "H":
+                if row.type == "H":
                     data.next_tide_type = "High"
                     data.last_tide_type = "Low"
-                    data.high_tide_level = row.predicted_wl
+                    data.high_tide_level = row.v
                     data.state = f"High tide at {data.next_tide_time}"
-                elif row.hi_lo == "L":
+                elif row.type == "L":
                     data.next_tide_type = "Low"
                     data.last_tide_type = "High"
-                    data.low_tide_level = row.predicted_wl
+                    data.low_tide_level = row.v
                     data.state = f"Low tide at {data.next_tide_time}"
 
                 # calculate tide factor using sine approximation
